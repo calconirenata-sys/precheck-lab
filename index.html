@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PreCheck Lab - Triagem Pré-Analítica</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f7f9; padding: 30px; color: #333; }
+    .card { max-width: 500px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    h2 { color: #0f4c81; margin-top: 0; }
+    select, button { width: 100%; padding: 10px; margin-top: 10px; font-size: 16px; border-radius: 5px; border: 1px solid #ccc; }
+    button { background: #0f4c81; color: white; border: none; cursor: pointer; font-weight: bold; }
+    button:hover { background: #09355c; }
+    .resultado { margin-top: 20px; padding: 15px; background: #e8f4fd; border-left: 5px solid #0f4c81; display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>PreCheck Lab 🧪</h2>
+    <p>Selecione o exame para validar a coleta pré-analítica:</p>
+    
+    <select id="exame">
+      <option value="">-- Escolha um exame --</option>
+      <option value="hemograma">Hemograma Completo</option>
+      <option value="coagulograma">Coagulograma (TP / TTPA)</option>
+      <option value="potassio">Potássio Sérico</option>
+    </select>
+    
+    <button onclick="validarColeta()">Verificar Regras de Punção</button>
+    
+    <div id="boxResultado" class="resultado"></div>
+  </div>
+
+  <script>
+    function validarColeta() {
+      const exame = document.getElementById("exame").value;
+      const box = document.getElementById("boxResultado");
+      
+      const regras = {
+        hemograma: "<strong>Tubo:</strong> Tampa Roxa (EDTA).<br><strong>Cuidado na punção:</strong> Homogeneizar suavemente por inversão (5 a 8x). Não agitar para evitar hemólise.",
+        coagulograma: "<strong>Tubo:</strong> Tampa Azul (Citrato de Sódio).<br><strong>Cuidado na punção:</strong> Respeitar exatamente a proporção sangue/anticoagulante (marca do tubo) e evitar garroteamento > 1 min.",
+        potassio: "<strong>Tubo:</strong> Tampa Amarela ou Vermelha (Gel/Seco).<br><strong>Alerta crítico:</strong> Evitar abrir e fechar a mão repetidamente e evitar punção traumática (risco de pseudo-hipercalemia por hemólise)."
+      };
+
+      if (exame && regras[exame]) {
+        box.innerHTML = regras[exame];
+        box.style.display = "block";
+      } else {
+        alert("Por favor, selecione um exame primeiro!");
+      }
+    }
+  </script>
+</body>
+</html>
